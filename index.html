@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لمحة | كافيه مختص</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Playfair+Display:ital@1&展display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3d2b1f;
+            --secondary: #c8a165;
+            --bg: #fdfaf7;
+            --text: #2d2d2d;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem;
+            text-align: center;
+            background: transparent;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(253, 250, 247, 0.8), rgba(253, 250, 247, 0.8)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=2070') center/cover;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: #555;
+            opacity: 0;
+            animation: fadeInUp 1s 0.3s forwards;
+        }
+
+        /* Menu Section */
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 10px auto;
+        }
+
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-category h3 {
+            color: var(--secondary);
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .menu-item:hover {
+            color: var(--secondary);
+        }
+
+        .item-name {
+            font-weight: 600;
+        }
+
+        .item-price {
+            font-weight: 400;
+            color: var(--primary);
+        }
+
+        /* Contact Buttons */
+        .contact-wrap {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .social-icons {
+            margin-bottom: 1.5rem;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.5rem; }
+            .menu-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">لمحة</div>
+    </header>
+
+    <section class="hero">
+        <h1>حكايتنا في كل رشفة</h1>
+        <p>نقدم لك تجربة القهوة المختصة بأعلى معايير الجودة، حيث تجتمع الأصالة مع الحداثة في كوب واحد.</p>
+        <div class="contact-wrap">
+            <a href="#menu" class="btn btn-primary">اكتشف المنيو</a>
+            <a href="https://wa.me/966000000000" class="btn btn-outline">تواصل معنا</a>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">قائمة لمحة</h2>
+        <div class="menu-container">
+            <!-- مشروبات ساخنة -->
+            <div class="menu-category">
+                <h3>مشروبات ساخنة</h3>
+                <div class="menu-item">
+                    <span class="item-name">إسبريسو</span>
+                    <span class="item-price">12 ريال</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">كورتادو</span>
+                    <span class="item-price">16 ريال</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">فلات وايت</span>
+                    <span class="item-price">18 ريال</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">V60 كولومبي</span>
+                    <span class="item-price">22 ريال</span>
+                </div>
+            </div>
+
+            <!-- مشروبات باردة -->
+            <div class="menu-category">
+                <h3>مشروبات باردة</h3>
+                <div class="menu-item">
+                    <span class="item-name">آيس لاتيه</span>
+                    <span class="item-price">19 ريال</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">سبانش لاتيه بارد</span>
+                    <span class="item-price">22 ريال</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">V60 مثلج</span>
+                    <span class="item-price">24 ريال</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">كولد برو</span>
+                    <span class="item-price">26 ريال</span>
+                </div>
+            </div>
+
+            <!-- الحلويات -->
+            <div class="menu-category">
+                <h3>الحلويات</h3>
+                <div class="menu-item">
+                    <span class="item-name">كيكة الزعفران</span>
+                    <span class="item-price">28 ريال</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">تيراميسو لمحة</span>
+                    <span class="item-price">32 ريال</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">كوكيز كلاسيك</span>
+                    <span class="item-price">12 ريال</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#">إنستغرام</a>
+            <a href="#">تويتر</a>
+            <a href="#">الموقع (خرائط جوجل)</a>
+        </div>
+        <p>© 2023 لمحة كافيه. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // Smooth Scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple reveal animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-category').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
